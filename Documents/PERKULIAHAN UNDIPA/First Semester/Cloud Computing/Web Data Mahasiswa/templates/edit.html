@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Edit Data Mahasiswa</title>
+	</head>
+	<body>
+		<h2>Edit Data Mahasiswa</h2>
+		<form action="/update/{{mhs.id}}" method="POST">
+			<p>NIM<input type="text", name="nim", value="{{mhs.nim}}"></p>
+			<p>Nama<input type="text", name="nama", value="{{mhs.nama}}"></p>
+			<p>Prodi<input type="text", name="prodi", value="{{mhs.prodi}}"></p>
+			<p>Semester<input type="text", name="sem", value="{{mhs.sem}}"></p>
+			<p>Email<input type="text", name="email", value="{{mhs.email}}"></p>
+			<button type="submit">Update</button>
+			<a href="/">Back</a>
+		</form>
+	</body>
+</html>

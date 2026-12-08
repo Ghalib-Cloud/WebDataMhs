@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Login Admin Data Mahasiswa</title>
+	</head>
+	<body>
+		<h3>Login Admin</h3>
+		{% if error %}
+			{{ error }}
+		{% endif %}
+		<form method="POST">
+			<label>Username</label>
+			<input type="text" name="username" class="form-control" required>
+			<label>Password</label>
+			<input type="password" name="password" class="form-control" required>
+			<button type="submit" class="btn btn-primary">Login</button>
+		</form>
+	</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Web Data Mahasiswa</title>
+	</head>
+	<body>
+		<h1>Pengolahan Data Mahasiswa</h1>
+		<a href="/logout" class="btn btn-danger">Logout</a><p>
+		<form action="/tambah" method="POST">
+			<input type="text" name="nim" placeholder="NIM" required>
+			<input type="text" name="nama" placeholder="Nama" required>
+			<input type="text" name="prodi" placeholder="Program Studi" required>
+			<input type="text" name="sem" placeholder="Semester" required>
+			<input type="text" name="email" placeholder="Email" required>
+			<button type="submit">Simpan</button>
+		</form>
+		<hr>
+		<form method="GET" action="/">
+			<input type="text" name="key" placeholder="Cari NIM, Nama, atau Prodi" value="{{ key if key else '' }}">
+			<button type="submit">Cari</button>
+		</form>
+		<br>
+		<table border="1">
+        <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Program Stusdi</th>
+			<th>Semester</th>
+            <th>Email</th>
+			<th>Action</th>
+        </tr>
+        {% for mhs in data %}
+        <tr>
+            <td>{{ mhs.nim }}</td>
+            <td>{{ mhs.nama }}</td>
+            <td>{{ mhs.prodi }}</td>
+			<td>{{ mhs.sem }}</td>
+            <td>{{ mhs.email }}</td>
+			<td>
+				<a href="/edit/{{mhs.id}}">Edit</a>
+				|
+				<a href="/delete/{{mhs.id}}" onclick="return confirm('Apakah anda ingin menghapus data ini?')">Delete</a>
+			</td>
+        </tr>
+        {% endfor %}
+	</body>
+</html>
